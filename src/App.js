@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Canvas, Circle, FabricText, Rect } from "fabric";
+import { Canvas, Circle, FabricImage, FabricText, Rect } from "fabric";
 import "./style.css";
-import { CircleAlert, Square, Type } from "lucide-react";
+import { CircleAlert, ImageIcon, Square, Type } from "lucide-react";
 import Setting from "./settings";
 
 function CanvasApp() {
@@ -64,6 +64,23 @@ function CanvasApp() {
       canvas.renderAll();
     }
   };
+
+  const addImage = () => {
+    if (!canvas) return;
+    FabricImage.fromURL(
+      "https://picsum.photos/200",
+      { crossOrigin: "anonymous" },
+      {
+        left: 300,
+        top: 200,
+        scaleX: 0.5,
+        scaleY: 0.5,
+      }
+    ).then((img) => {
+      canvas.add(img);
+      canvas.renderAll();
+    });
+  };
   return (
     <div className="App">
       <div className="shapes">
@@ -75,6 +92,9 @@ function CanvasApp() {
         </button>
         <button onClick={addText}>
           <Type />
+        </button>
+        <button onClick={addImage}>
+          <ImageIcon />
         </button>
       </div>
 

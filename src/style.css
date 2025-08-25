@@ -19,7 +19,7 @@ body {
     display: flex;
     gap: 10px;
     margin: 20px 0;
-    /* background-color: green; */
+ 
 }
 .settings {
     position: fixed;
